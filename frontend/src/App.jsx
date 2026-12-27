@@ -19,6 +19,8 @@ function App() {
   const [editingId, setEditingId] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [sortOrder, setSortOrder] = useState("default");
+
   const fetchProducts = async () => {
     try {
       setLoading(true);
@@ -41,17 +43,29 @@ function App() {
     fetchProducts();
   }, []);
 
-  const filteredProducts = products.filter((product) => {
-    const matchesSearch = product.name
-      .toLowerCase()
-      .includes(searchTerm.toLowerCase());
+  const filteredProducts = products
+    .filter((product) => {
+      const matchesSearch = product.name
+        .toLowerCase()
+        .includes(searchTerm.toLowerCase());
 
-    const matchesCategory =
-      selectedCategory === "All" ||
-      product.category === selectedCategory;
+      const matchesCategory =
+        selectedCategory === "All" ||
+        product.category === selectedCategory;
 
-    return matchesSearch && matchesCategory;
-  });
+      return matchesSearch && matchesCategory;
+    })
+    .sort((a, b) => {
+      if (sortOrder === "lowToHigh") {
+        return a.price - b.price;
+      }
+
+      if (sortOrder === "highToLow") {
+        return b.price - a.price;
+      }
+
+      return 0;
+    });
 
   const handleSearchChange = (event) => {
     setSearchTerm(event.target.value);
@@ -191,6 +205,17 @@ function App() {
           <option value="Home Appliances">Home Appliances</option>
         </select>
       </div>
+      <div className="navbar-sort">
+        <select
+          value={sortOrder}
+          onChange={(event) => setSortOrder(event.target.value)}
+        >
+          <option value="default">Sort By: Default</option>
+          <option value="lowToHigh">Price: Low to High</option>
+          <option value="highToLow">Price: High to Low</option>
+        </select>
+      </div>
+      
         <button
           className="dark-mode-toggle"
           onClick={() => setDarkMode((prev) => !prev)}

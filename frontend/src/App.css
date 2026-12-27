@@ -605,3 +605,44 @@ form button:disabled {
   border-color: #374151;
   color: rgb(250, 247, 247);
 }
+.navbar-sort select {
+  padding: 11px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+}
+
+.navbar-sort select:focus {
+  border-color: #6366f1;
+}
+
+.app-container.dark .navbar-sort select {
+  background: #1f2937;
+  border-color: #374151;
+  color: white;
+}
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 28px;
+}
+.navbar-search {
+  flex: 1;
+  min-width: 120px;
+}
+
+.navbar-search input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.navbar-category,
+.navbar-sort {
+  flex-shrink: 0;
+}
